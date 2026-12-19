@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>MK AI WORLD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff;min-height:100vh}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a40;background:#0c1428;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;color:#fff}
+.logo span{color:#7775ff}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:#bdc7dc;text-decoration:none;font-size:14px}
+.btn{border:0;border-radius:10px;padding:12px 19px;background:#7067ff;color:white;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{text-align:center;padding:65px 15px 45px}
+.tag{display:inline-block;color:#aaa5ff;border:1px solid #48418a;border-radius:30px;padding:8px 15px;font-size:12px;margin-bottom:22px}
+h1{font-size:clamp(35px,7vw,65px);line-height:1.12;margin-bottom:20px}
+h1 span{color:#8580ff}
+.hero p{color:#aab5ca;font-size:17px;line-height:1.7;max-width:650px;margin:auto}
+.hero .btn{margin-top:28px;padding:15px 25px}
+.section-title{font-size:25px;margin:35px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#111c33;border:1px solid #253250;border-radius:17px;padding:23px;transition:.2s}
+.card:hover{border-color:#7770ff;transform:translateY(-3px)}
+.emoji{font-size:30px;margin-bottom:15px}
+.card h3{margin-bottom:10px;font-size:18px}
+.card p{font-size:13px;color:#9ba9c2;line-height:1.6}
+.card button{margin-top:17px;background:#292e59;color:#c7c4ff;border:1px solid #45448b;border-radius:8px;padding:10px 14px;cursor:pointer}
+.assistant{background:#111c33;border:1px solid #343d65;border-radius:18px;padding:22px;margin-top:20px}
+.assistant h2{margin-bottom:10px}
+.assistant p{color:#9ba9c2;font-size:14px;margin-bottom:17px}
+textarea{width:100%;background:#080f20;border:1px solid #303c5b;color:white;border-radius:12px;padding:15px;font:15px Arial;resize:vertical;min-height:110px}
+textarea:focus{outline:1px solid #7770ff}
+.actions{display:flex;justify-content:flex-end;margin-top:12px}
+#result{white-space:pre-wrap;background:#080f20;border-radius:12px;padding:15px;margin-top:15px;color:#d9ddff;display:none;line-height:1.6}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price{background:#111c33;border:1px solid #303d60;border-radius:16px;padding:25px}
+.price strong{font-size:25px;color:#9690ff}
+footer{text-align:center;padding:35px 15px;color:#77849c;font-size:13px;border-top:1px solid #202a40;margin-top:55px}
+#notice{color:#b5b9ff;font-size:13px;margin-top:12px}
+@media(max-width:700px){
+nav a{display:none}
+.grid{grid-template-columns:repeat(2,1fr)}
+.pricing{grid-template-columns:1fr}
+.hero{padding-top:45px}
+}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+
+/* Authentification MK AI WORLD */
+.auth-actions{display:flex;gap:9px;align-items:center}
+.auth-secondary{background:transparent;border:1px solid #454d70;color:#e5e7ff;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.auth-primary{background:#7067ff;border:0;color:white;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
+.auth-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:18px}
+.auth-modal.open{display:flex}
+.auth-box{width:min(100%,440px);background:#111c33;border:1px solid #39466c;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0009}
+.auth-box h2{margin-bottom:8px}
+.auth-box p{color:#aab5ca;line-height:1.5;margin-bottom:17px}
+.auth-box label{display:block;color:#dce3f5;font-size:13px;margin:13px 0 7px}
+.auth-box input{width:100%;padding:13px;border-radius:10px;border:1px solid #39466c;background:#080f20;color:#fff;font-size:15px}
+.auth-box input:focus{outline:1px solid #7770ff}
+.auth-box .auth-submit{width:100%;margin-top:18px}
+.auth-switch{background:none;border:0;color:#aaa5ff;cursor:pointer;margin-top:15px}
+.auth-close{float:right;background:none;border:0;color:#cbd5e1;font-size:25px;cursor:pointer}
+.auth-message{font-size:13px;color:#c7c4ff;margin-top:12px;line-height:1.5}
+#accountStatus{font-size:12px;color:#b8c3dc;margin-right:5px}
+@media(max-width:700px){.auth-actions{gap:6px}.auth-secondary,.auth-primary{padding:10px 11px;font-size:12px}#accountStatus{display:none}}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MK <span>AI WORLD</span></div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#outils">Outils IA</a>
+<a href="#assistant">Assistant</a>
+<a href="#premium">Premium</a>
+<button class="btn" onclick="go('assistant')">Essayer</button>
+<div class="auth-actions">
+  <span id="accountStatus"></span>
+  <button class="auth-secondary" id="loginBtn" onclick="openAuth('login')">Connexion</button>
+  <button class="auth-primary" id="signupBtn" onclick="openAuth('signup')">Créer un compte</button>
+  <button class="auth-secondary" id="logoutBtn" onclick="logout()" style="display:none">Déconnexion</button>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+<div class="tag">🌍 BIENVENUE DANS LE MONDE DE L'IA</div>
+<h1>L'intelligence artificielle<br>à portée de <span>main.</span></h1>
+<p>Découvre une nouvelle façon de créer, apprendre, travailler et innover grâce à MK AI WORLD.</p>
+<button class="btn" onclick="go('outils')">Découvrir les outils →</button>
+</section>
+
+<section id="outils">
+<h2 class="section-title">🚀 Explore nos outils</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">🤖</div>
+<h3>Assistant IA</h3>
+<p>Pose tes questions et découvre les possibilités de l'intelligence artificielle.</p>
+<button onclick="go('assistant')">Découvrir</button>
+</div>
+<div class="card">
+<div class="emoji">✍️</div>
+<h3>Créateur de textes</h3>
+<p>Prépare des idées, des publications et des textes créatifs.</p>
+<button onclick="tool('Écris un texte ou une publication sur le sujet suivant :')">Utiliser</button>
+</div>
+<div class="card">
+<div class="emoji">🎓</div>
+<h3>Études et apprentissage</h3>
+<p>Comprends les notions difficiles et progresse dans tes études.</p>
+<button onclick="tool('Explique-moi simplement cette notion :')">Apprendre</button>
+</div>
+<div class="card">
+<div class="emoji">💻</div>
+<h3>Code et programmation</h3>
+<p>Découvre le développement web et apprends à programmer.</p>
+<button onclick="tool('Aide-moi à comprendre ou écrire du code :')">Programmer</button>
+</div>
+<div class="card">
+<div class="emoji">🎨</div>
+<h3>Création d'images</h3>
+<p>Prépare des descriptions détaillées pour tes futures créations visuelles.</p>
+<button onclick="tool('Décris l’image que je souhaite créer :')">Créer</button>
+</div>
+<div class="card">
+<div class="emoji">💡</div>
+<h3>Idées et innovation</h3>
+<p>Développe tes projets et imagine de nouvelles possibilités.</p>
+<button onclick="tool('Aide-moi à développer cette idée :')">Explorer</button>
+</div>
+</div>
+</section>
+
+<section id="assistant">
+<h2 class="section-title">🤖 Ton espace assistant</h2>
+<div class="assistant">
+<h2>Que souhaites-tu faire aujourd'hui ?</h2>
+<p>Décris ta demande dans la zone ci-dessous.</p>
+<textarea id="question" placeholder="Écris ta question ou ton idée ici..."></textarea>
+<div class="actions">
+<button class="btn" onclick="send()">Envoyer →</button>
+</div>
+<div id="result"></div>
+<div id="notice">Mode démonstration : connecte un service IA pour obtenir de vraies réponses.</div>
+</div>
+</section>
+
+<section id="premium">
+<h2 class="section-title">⭐ Nos formules</h2>
+<div class="pricing">
+<div class="price">
+<h3>Gratuit</h3>
+<p style="color:#aab5ca;margin:15px 0">Pour découvrir MK AI WORLD.</p>
+<strong>0 FCFA</strong>
+<p style="color:#aab5ca;margin-top:15px">Accès aux outils gratuits avec certaines limites.</p>
+</div>
+<div class="price" style="border-color:#7770ff">
+<h3>Premium 👑</h3>
+<p style="color:#aab5ca;margin:15px 0">Pour aller plus loin.</p>
+<strong>À définir</strong>
+<p style="color:#aab5ca;margin-top:15px">Plus de possibilités, des limites augmentées et des fonctionnalités avancées.</p>
+</div>
+</div>
+</section>
+</main>
+
+
+<div class="auth-modal" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()" aria-label="Fermer">×</button>
+    <h2 id="authTitle">Connexion</h2>
+    <p id="authDescription">Connecte-toi à ton espace MK AI WORLD.</p>
+    <form id="authForm">
+      <div id="nameField" style="display:none">
+        <label for="authName">Ton nom ou pseudo</label>
+        <input id="authName" type="text" maxlength="60" autocomplete="name" placeholder="Ex. Moubarak">
+      </div>
+      <label for="authEmail">Adresse e-mail</label>
+      <input id="authEmail" type="email" autocomplete="email" required placeholder="exemple@email.com">
+      <label for="authPassword">Mot de passe</label>
+      <input id="authPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="6 caractères minimum">
+      <button class="auth-primary auth-submit" id="authSubmit" type="submit">Se connecter</button>
+      <div class="auth-message" id="authMessage" role="status"></div>
+    </form>
+    <button class="auth-switch" id="authSwitch" onclick="switchAuthMode()">Pas encore de compte ? Créer un compte</button>
+  </div>
+</div>
+
+<footer>
+<div class="logo">MK <span>AI WORLD</span></div>
+<p style="margin-top:12px">Créer. Apprendre. Innover.</p>
+<p style="margin-top:8px">© 2026 MK AI WORLD — Tous droits réservés.</p>
+</footer>
+
+<script>
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function tool(text){
+go("assistant");
+document.getElementById("question").value=text+" ";
+document.getElementById("question").focus();
+}
+function send(){
+const q=document.getElementById("question").value.trim();
+if(!q){alert("Écris d'abord ta question.");return;}
+const result=document.getElementById("result");
+result.style.display="block";
+result.textContent="Ta demande est prête :\n\n"+q+"\n\nLe service d'intelligence artificielle sera connecté dans la prochaine étape.";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  MK AI WORLD — connexion Supabase
+  La clé sb_publishable est prévue pour être utilisée dans le navigateur.
+  Ne jamais mettre ici une clé sb_secret ou service_role.
+*/
+const SUPABASE_URL = "https://mcihtetzokykjansbbkn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kL3qDK9IfdDNFu0DC45ORA_NvpV5-cq";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let authMode = "login";
+
+function openAuth(mode){
+  authMode = mode || "login";
+  updateAuthForm();
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("authModal").classList.add("open");
+}
+function closeAuth(){
+  document.getElementById("authModal").classList.remove("open");
+}
+function switchAuthMode(){
+  authMode = authMode === "login" ? "signup" : "login";
+  document.getElementById("authMessage").textContent = "";
+  updateAuthForm();
+}
+function updateAuthForm(){
+  const signup = authMode === "signup";
+  document.getElementById("authTitle").textContent = signup ? "Créer ton compte" : "Connexion";
+  document.getElementById("authDescription").textContent = signup
+    ? "Rejoins MK AI WORLD avec ton adresse e-mail."
+    : "Connecte-toi à ton espace MK AI WORLD.";
+  document.getElementById("nameField").style.display = signup ? "block" : "none";
+  document.getElementById("authName").required = signup;
+  document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
+  document.getElementById("authSubmit").textContent = signup ? "Créer mon compte" : "Se connecter";
+  document.getElementById("authSwitch").textContent = signup
+    ? "Tu as déjà un compte ? Se connecter"
+    : "Pas encore de compte ? Créer un compte";
+}
+function showAuthMessage(message, isError){
+  const el = document.getElementById("authMessage");
+  el.textContent = message;
+  el.style.color = isError ? "#ffaaaa" : "#c7c4ff";
+}
+async function saveProfile(user, displayName){
+  const name = (displayName || user.user_metadata?.display_name || user.email?.split("@")[0] || "Membre").trim();
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert({ id: user.id, display_name: name }, { onConflict: "id" });
+  if(error) throw error;
+}
+document.getElementById("authForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const displayName = document.getElementById("authName").value.trim();
+  const submit = document.getElementById("authSubmit");
+  submit.disabled = true;
+  submit.textContent = "Patiente...";
+  showAuthMessage("", false);
+  try{
+    if(authMode === "signup"){
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: displayName } }
+      });
+      if(error) throw error;
+      if(data.user && data.session){
+        await saveProfile(data.user, displayName);
+        showAuthMessage("Compte créé avec succès. Bienvenue sur MK AI WORLD !", false);
+        await refreshAccountUI();
+        setTimeout(closeAuth, 900);
+      }else{
+        showAuthMessage("Compte créé. Vérifie ta boîte e-mail si Supabase demande une confirmation.", false);
+      }
+    }else{
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if(error) throw error;
+      if(data.user){
+        await saveProfile(data.user);
+      }
+      showAuthMessage("Connexion réussie. Bienvenue !", false);
+      await refreshAccountUI();
+      setTimeout(closeAuth, 700);
+    }
+  }catch(error){
+    showAuthMessage(error.message || "Une erreur est survenue. Réessaie.", true);
+  }finally{
+    submit.disabled = false;
+    submit.textContent = authMode === "signup" ? "Créer mon compte" : "Se connecter";
+  }
+});
+async function refreshAccountUI(){
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  const login = document.getElementById("loginBtn");
+  const signup = document.getElementById("signupBtn");
+  const logoutButton = document.getElementById("logoutBtn");
+  const status = document.getElementById("accountStatus");
+  if(user){
+    login.style.display = "none";
+    signup.style.display = "none";
+    logoutButton.style.display = "inline-block";
+    status.textContent = "Connecté : " + (user.user_metadata?.display_name || user.email);
+  }else{
+    login.style.display = "inline-block";
+    signup.style.display = "inline-block";
+    logoutButton.style.display = "none";
+    status.textContent = "";
+  }
+}
+async function logout(){
+  const { error } = await supabaseClient.auth.signOut();
+  if(error){ alert("Impossible de se déconnecter : " + error.message); return; }
+  await refreshAccountUI();
+}
+supabaseClient.auth.onAuthStateChange(function(){
+  setTimeout(refreshAccountUI, 0);
+});
+refreshAccountUI();
+</script>
+
+</body>
+</html>
